@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMAZYN - Thés Sauvages d'Amazonie | Herboristerie Moderne</title>
+    <meta name="description" content="Découvrez nos feuilles de thé médicinales bio issues de la forêt amazonienne : mangue, corossol, goyave. 100% naturel, récolté de manière durable.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="AMAZYN - Thés Sauvages d'Amazonie">
+    <meta property="og:description" content="Feuilles de thé médicinales bio 100% naturelles de la forêt amazonienne">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://amazyn-herboristerie.com">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --forest-deep: #164E2C;
+            --leaf-light: #7DB46C;
+            --kraft: #F5F1E9;
+            --gold: #B89B72;
+            --off-white: #FEFCFA;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--off-white);
+        }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--forest-deep) 0%, var(--leaf-light) 100%);
+        }
+        
+        .leaf-animation {
+            animation: sway 3s ease-in-out infinite;
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(22, 78, 44, 0.15);
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            background: var(--kraft);
+            border-radius: 25px;
+            padding: 5px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: var(--forest-deep);
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: var(--leaf-light);
+        }
+        
+        .eco-badge {
+            background: linear-gradient(45deg, var(--leaf-light), var(--forest-deep));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .add-to-cart {
+            background: var(--forest-deep);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .add-to-cart:hover {
+            background: var(--leaf-light);
+            transform: scale(1.05);
+        }
+        
+        .cart-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--forest-deep);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .cart-notification.show {
+            transform: translateX(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-text {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-serif text-2xl font-bold text-[var(--forest-deep)]">AMAZYN</div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-[var(--forest-deep)] hover:text-[var(--leaf-light)] transition">Accueil</a>
+                    <a href="#shop" class="text-[var(--forest-deep)] hover:text-[var(--leaf-light)] transition">Boutique</a>
+                    <a href="#about" class="text-[var(--forest-deep)] hover:text-[var(--leaf-light)] transition">Notre Histoire</a>
+                    <a href="#impact" class="text-[var(--forest-deep)] hover:text-[var(--leaf-light)] transition">Engagement</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-[var(--forest-deep)] relative">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-[var(--gold)] text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button class="md:hidden">
+                        <i class="fas fa-bars text-[var(--forest-deep)]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920" alt="Forêt amazonienne" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h1 class="hero-text font-serif text-5xl lg:text-6xl font-bold mb-6">
+                        Thés Sauvages<br>
+                        <span class="text-[var(--gold)]">d'Amazonie</span>
+                    </h1>
+                    <p class="text-xl mb-8 opacity-90">
+                        Des feuilles millénaires, cueillies avec respect, infusées pour votre vitalité. 
+                        100% bio, 100% naturel, récolté de manière durable avec les communautés locales.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToShop()" class="bg-[var(--gold)] text-white px-8 py-4 rounded-full font-semibold hover:bg-yellow-600 transition">
+                            Découvrir nos thés
+                        </button>
+                        <button onclick="scrollToAbout()" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-[var(--forest-deep)] transition">
+                            Notre histoire
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600" alt="Feuilles de thé" class="rounded-2xl shadow-2xl leaf-animation">
+                    <div class="absolute -bottom-4 -right-4 bg-white/20 backdrop-blur-sm rounded-2xl p-4">
+                        <p class="text-white text-sm">🌿 Récolté à la main</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-[var(--kraft)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-[var(--leaf-light)] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-leaf text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">100% Bio</h3>
+                    <p class="text-gray-600">Sans pesticides, sans additifs chimiques</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-[var(--forest-deep)] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hands-helping text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Récolte Éthique</h3>
+                    <p class="text-gray-600">Partenariat équitable avec les communautés</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-[var(--gold)] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-recycle text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Eco-responsable</h3>
+                    <p class="text-gray-600">Emballage compostable et livraison neutre en carbone</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl font-bold text-[var(--forest-deep)] mb-4">Nos Thés Médicinaux</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Trois plantes sacrées de la forêt amazonienne, sélectionnées pour leurs bienfaits exceptionnels
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Mangue Product -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?w=400" alt="Feuilles de mangue" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="eco-badge">Bio</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-semibold mb-2">Feuilles de Mangue</h3>
+                        <p class="text-gray-600 mb-4">
+                            Riches en antioxydants, soutien immunitaire et digestion. 
+                            Traditionnellement utilisées pour équilibrer la glycémie.
+                        </p>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Format :</label>
+                            <select class="w-full p-2 border border-gray-300 rounded-lg" onchange="updatePrice('mangue', this.value)">
+                                <option value="50">50g - 9€</option>
+                                <option value="100">100g - 16€</option>
+                                <option value="250">250g - 34€</option>
+                                <option value="500">500g - 62€</option>
+                                <option value="1000">1kg - 110€</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span id="mangue-price" class="text-2xl font-bold text-[var(--forest-deep)]">9€</span>
+                            <button onclick="addToCart('Mangue', 9)" class="add-to-cart">
+                                <i class="fas fa-cart-plus mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Corossol Product -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400" alt="Feuilles de corossol" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="eco-badge">Bio</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-semibold mb-2">Feuilles de Corossol</h3>
+                        <p class="text-gray-600 mb-4">
+                            Propriétés relaxantes et soutien du système nerveux. 
+                            Reconnues pour favoriser un sommeil réparateur.
+                        </p>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Format :</label>
+                            <select class="w-full p-2 border border-gray-300 rounded-lg" onchange="updatePrice('corossol', this.value)">
+                                <option value="50">50g - 11€</option>
+                                <option value="100">100g - 20€</option>
+                                <option value="250">250g - 42€</option>
+                                <option value="500">500g - 75€</option>
+                                <option value="1000">1kg - 130€</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span id="corossol-price" class="text-2xl font-bold text-[var(--forest-deep)]">11€</span>
+                            <button onclick="addToCart('Corossol', 11)" class="add-to-cart">
+                                <i class="fas fa-cart-plus mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Goyave Product -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1546548970-71785318a17b?w=400" alt="Feuilles de goyave" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 left-4">
+                            <span class="eco-badge">Bio</span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl font-semibold mb-2">Feuilles de Goyave</h3>
+                        <p class="text-gray-600 mb-4">
+                            Soutien digestif et propriétés antioxydantes. 
+                            Traditionnellement utilisées pour réguler le cholestérol.
+                        </p>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Format :</label>
+                            <select class="w-full p-2 border border-gray-300 rounded-lg" onchange="updatePrice('goyave', this.value)">
+                                <option value="50">50g - 10€</option>
+                                <option value="100">100g - 18€</option>
+                                <option value="250">250g - 38€</option>
+                                <option value="500">500g - 68€</option>
+                                <option value="1000">1kg - 120€</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <span id="goyave-price" class="text-2xl font-bold text-[var(--forest-deep)]">10€</span>
+                            <button onclick="addToCart('Goyave', 10)" class="add-to-cart">
+                                <i class="fas fa-cart-plus mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-[var(--kraft)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-serif text-4xl font-bold text-[var(--forest-deep)] mb-6">
+                        De la forêt amazonienne à votre tasse
+                    </h2>
+                    <p class="text-gray-600 mb-6">
+                        Fondée en 2021, AMAZYN naît d'une rencontre entre Marie, ethnobotaniste française, 
+                        et les chamans Yawanawá du Brésil. Ensemble, ils ont créé un pont entre la sagesse 
+                        ancestrale amazonienne et les besoins de bien-être modernes.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        Chaque feuille est cueillie à la main avec respect pour les rythmes de la nature, 
+                        séchée au soleil tropical, et emballée dans des sachets compostables. 
+                        Notre mission : préserver la biodiversité tout en partageant ses trésors.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="text-2xl font-bold text-[var(--forest-deep)]">500+</div>
+                            <div class="text-sm text-gray-600">Familles soutenues</div>
+                        </div>
+                        <div class="bg-white rounded-lg p-4">
+                            <div class="text-2xl font-bold text-[var(--forest-deep)]">2000+</div>
+                            <div class="text-sm text-gray-600">Arbres préservés</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600" alt="Cueillette traditionnelle" class="rounded-2xl shadow-lg">
+                    <div class="absolute -bottom-4 -left-4 bg-[var(--forest-deep)] text-white rounded-2xl p-4">
+                        <p class="text-sm">🤝 Commerce équitable</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl font-bold text-[var(--forest-deep)] mb-4">Notre Engagement</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Chaque achat contribue à la préservation de la forêt amazonienne et au soutien des communautés locales
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-[var(--leaf-light)] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Certification Bio</h3>
+                    <p class="text-gray-600">Certifié Ecocert et FairWild, garantissant des pratiques agricoles durables</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-[var(--forest-deep)] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-seedling text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Récolte Durable</h3>
+                    <p class="text-gray-600">Rotation des zones de cueillette sur 3 ans pour permettre la régénération naturelle</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-[var(--gold)] rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-semibold mb-2">Impact Social</h3>
+                    <p class="text-gray-600">25% des bénéfices reversés aux projets de santé et d'éducation des communautés</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[var(--forest-deep)] text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="font-serif text-2xl font-bold mb-4">AMAZYN</div>
+                    <p class="text-gray-300">
+                        Thés médicinaux sauvages d'Amazonie, 
+                        100% bio et récoltés de manière durable.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Produits</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#shop" class="hover:text-white transition">Feuilles de Mangue</a></li>
+                        <li><a href="#shop" class="hover:text-white transition">Feuilles de Corossol</a></li>
+                        <li><a href="#shop" class="hover:text-white transition">Feuilles de Goyave</a></li>
+                        <li><a href="#shop" class="hover:text-white transition">Packs Découverte</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Informations</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white transition">Livraison & Retours</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition">Mentions légales</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Newsletter</h3>
+                    <p class="text-gray-300 mb-4">Recevez nos recettes et conseils bien-être</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Votre email" class="flex-1 px-4 py-2 rounded-l-lg text-gray-800">
+                        <button class="bg-[var(--gold)] px-4 py-2 rounded-r-lg hover:bg-yellow-600 transition">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2025 AMAZYN. Tous droits réservés. Fabriqué avec ❤️ pour la planète.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Notification -->
+    <div id="cart-notification" class="cart-notification">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="notification-text">Produit ajouté au panier !</span>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cartCount = 0;
+        const cartCountElement = document.getElementById('cart-count');
+        const cartNotification = document.getElementById('cart-notification');
+        const notificationText = document.getElementById('notification-text');
+
+        function addToCart(productName, price) {
+            cartCount++;
+            cartCountElement.textContent = cartCount;
+            
+            notificationText.textContent = `${productName} ajouté au panier !`;
+            cartNotification.classList.add('show');
+            
+            setTimeout(() => {
+                cartNotification.classList.remove('show');
+            }, 3000);
+        }
+
+        function updatePrice(product, weight) {
+            const prices = {
+                mangue: { 50: 9, 100: 16, 250: 34, 500: 62, 1000: 110 },
+                corossol: { 50: 11, 100: 20, 250: 42, 500: 75, 1000: 130 },
+                goyave: { 50: 10, 100: 18, 250: 38, 500: 68, 1000: 120 }
+            };
+            
+            document.getElementById(`${product}-price`).textContent = prices[product][weight] + '€';
+        }
+
+        function scrollToShop() {
+            document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToAbout() {
+            document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
